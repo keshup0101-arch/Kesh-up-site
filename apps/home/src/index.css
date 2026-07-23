@@ -1,0 +1,457 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+
+  body {
+    background-color: #f5ede1;
+    color: #3d2b22;
+    font-family: 'Work Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    /* Edge vignette — darkens the paper more strongly toward the extreme
+       screen borders so the grain reads as a continuous paper surface whose
+       edges recede, not a background image cut off at the window frame. */
+    background-image: radial-gradient(
+      ellipse at center,
+      transparent 58%,
+      rgba(61, 43, 34, 0.16) 100%
+    );
+    background-attachment: fixed;
+  }
+
+  /* Real artisan-paper texture layered over the cream base.
+     The pseudo-element holds the photograph at low opacity with a multiply
+     blend so the paper grain reads as physical, never as a flat color wash.
+     Fixed attachment keeps the tile pattern static on scroll, which makes the
+     seams far less perceptible than a scrolling repeat. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.33;
+    mix-blend-mode: multiply;
+    background-image: url("https://img.magnific.com/fotos-premium/textura-papel-artesanal-blanco-batido-costuras-pagina-beige-reciclaje_525160-15570.jpg?semt=ais_hybrid&w=740&q=80");
+    background-repeat: repeat;
+    background-size: 740px 740px;
+    background-attachment: fixed;
+  }
+
+  /* Page-scoped stronger paper texture for /sobre-mi: higher opacity,
+     higher contrast, and a tighter 400px tile so the grain reads clearly.
+     Uses direct opacity over a solid #F5EDE1 base (no blend-mode) so the
+     paper fibers stay visible instead of dissolving into the cream. */
+  body.page-about::before {
+    opacity: 0.45;
+    filter: contrast(1.3) saturate(0.9);
+    background-size: 400px 400px;
+    mix-blend-mode: normal;
+    background-color: #F5EDE1;
+  }
+
+  /* Notebook ruling lines layered over the entire /sobre-mi page — horizontal
+     lines every 32px at low opacity, reinforcing the notebook page feel. */
+  body.page-about::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 31px,
+      rgba(61, 43, 34, 0.5) 32px
+    );
+    background-size: 100% 32px;
+    background-repeat: repeat;
+  }
+
+  /* Page-scoped paper texture for /servicios — same treatment as /sobre-mi
+     but at 0.6 opacity for an even more present paper grain. */
+  body.page-services::before {
+    opacity: 0.6;
+    filter: contrast(1.3) saturate(0.9);
+    background-size: 400px 400px;
+    mix-blend-mode: normal;
+    background-color: #F5EDE1;
+  }
+
+  /* Notebook ruling lines over the entire /servicios page — every 32px. */
+  body.page-services::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 31px,
+      rgba(61, 43, 34, 0.5) 32px
+    );
+    background-size: 100% 32px;
+    background-repeat: repeat;
+  }
+
+  /* Page-scoped paper texture for /portfolio — same treatment as /servicios:
+     0.6 opacity with contrast(1.3) saturate(0.9) over a #F5EDE1 base. */
+  body.page-portfolio::before {
+    opacity: 0.6;
+    filter: contrast(1.3) saturate(0.9);
+    background-size: 400px 400px;
+    mix-blend-mode: normal;
+    background-color: #F5EDE1;
+  }
+
+  /* Notebook ruling lines over the entire /portfolio page — every 32px. */
+  body.page-portfolio::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 31px,
+      rgba(61, 43, 34, 0.5) 32px
+    );
+    background-size: 100% 32px;
+    background-repeat: repeat;
+  }
+
+  /* Page-scoped paper texture for /contacto — same treatment as /servicios:
+     0.6 opacity with contrast(1.3) saturate(0.9) over a #F5EDE1 base. */
+  body.page-contact::before {
+    opacity: 0.6;
+    filter: contrast(1.3) saturate(0.9);
+    background-size: 400px 400px;
+    mix-blend-mode: normal;
+    background-color: #F5EDE1;
+  }
+
+  /* Notebook ruling lines over the entire /contacto page — every 32px. */
+  body.page-contact::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 31px,
+      rgba(61, 43, 34, 0.5) 32px
+    );
+    background-size: 100% 32px;
+    background-repeat: repeat;
+  }
+
+  /* Post-it entrance animation for the contact success note. */
+  @keyframes noteIn {
+    0% { opacity: 0; transform: rotate(-2deg) translateY(12px) scale(0.96); }
+    100% { opacity: 1; transform: rotate(-2deg) translateY(0) scale(1); }
+  }
+
+  /* Fine SVG grain on top of the photo texture — the extra noise helps mask
+     any remaining tile seams from the photograph and reinforces the paper feel. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+    background-repeat: repeat;
+  }
+
+  /* Faint notebook ruling lines — opt-in via helper, not site-wide. */
+  .notebook-lines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 31px,
+      rgba(61, 43, 34, 0.06) 32px
+    );
+    background-size: 100% 32px;
+  }
+
+  /* App content sits above both fixed texture layers. */
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  ::selection {
+    background-color: rgba(212, 160, 23, 0.35);
+    color: #3d2b22;
+  }
+}
+
+@layer utilities {
+  .font-kalam {
+    font-family: 'Kalam', cursive;
+  }
+  .font-work {
+    font-family: 'Work Sans', system-ui, sans-serif;
+  }
+
+  /* Decorative rotation helpers — always between 2 and 5 degrees */
+  .tilt-left-2 { transform: rotate(-2deg); }
+  .tilt-left-3 { transform: rotate(-3deg); }
+  .tilt-left-4 { transform: rotate(-4deg); }
+  .tilt-right-2 { transform: rotate(2deg); }
+  .tilt-right-3 { transform: rotate(3deg); }
+  .tilt-right-4 { transform: rotate(4deg); }
+
+  .paper-edge {
+    box-shadow:
+      0 2px 10px -2px rgba(61, 43, 34, 0.15),
+      0 8px 24px -8px rgba(61, 43, 34, 0.18);
+  }
+
+  /* Reveal-on-scroll: opacity 0→1, translateY 20px→0, 500ms ease-out-quint.
+     Stagger via --reveal-delay (pages opt in for sibling groups). */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hand-drawn button radius — intentionally irregular, never uniform. */
+  .radius-hand {
+    border-radius: 10px 12px 9px 11px;
+  }
+
+  /* Perforated tear-off line — a row of dots that reads as a notebook page
+     perforation, used between sections instead of empty whitespace. */
+  .perforation {
+    height: 6px;
+    background-image: radial-gradient(
+      circle,
+      rgba(61, 43, 34, 0.28) 1.6px,
+      transparent 2px
+    );
+    background-size: 18px 6px;
+    background-repeat: repeat-x;
+    background-position: center;
+  }
+
+  /* Sewn stitching line — dashed segments that read as thread sewn through
+     paper, layered alongside the perforation for a double tear-off seam. */
+  .stitching {
+    height: 2px;
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(61, 43, 34, 0.3) 0 6px,
+      transparent 6px 12px
+    );
+  }
+
+  /* Diagonal dot grid — a distinct texture for the quote band so it reads as
+     a different surface from the plain paper pages. Low opacity on its own
+     color, adapts via currentColor. */
+  .dot-grid {
+    background-image: radial-gradient(
+      circle,
+      currentColor 1.4px,
+      transparent 1.6px
+    );
+    background-size: 16px 16px;
+    background-repeat: repeat;
+  }
+
+  /* Gentle floating animation for Kesh illustrations — a slow vertical bob
+     that makes the character feel alive without distracting from content. */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* Project card hover micro-interaction: the card lifts up and its rotation
+     halves (multiplied toward 0 by 0.5), as if you picked it up to look at it
+     more closely. Uses CSS custom properties set per-card. */
+  .project-card {
+    transform: rotate(var(--card-rotate)) translateY(var(--card-offset)) scale(var(--card-scale));
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+    will-change: transform;
+  }
+  .project-card:hover {
+    transform:
+      rotate(calc(var(--card-rotate) * 0.5))
+      translateY(calc(var(--card-offset) - 4px))
+      scale(var(--card-scale));
+    box-shadow:
+      10px 16px 30px -5px rgba(61, 43, 34, 0.38),
+      18px 30px 56px -12px rgba(61, 43, 34, 0.32);
+  }
+  /* Mobile: flatten rotations to ≤±2° and drop vertical offsets so cards read
+     cleanly on small screens. */
+  @media (max-width: 767px) {
+    .project-card,
+    .project-card:hover {
+      transform: rotate(calc(var(--card-rotate) * 0.3)) translateY(0) scale(1) !important;
+    }
+  }
+
+  /* CTA marker underline — drawn left→right via stroke-dashoffset on hover. */
+  .cta-scribble {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 0.25s ease-out;
+  }
+  .group:hover .cta-scribble {
+    stroke-dashoffset: 0;
+  }
+
+  /* Page transition — fade + slide on route change. Body bg is #F5EDE1 so
+     there is no white flash. */
+  @keyframes pageEnter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .page-enter {
+    animation: pageEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Initial loader — SVG logo stroke draw + wordmark fade. */
+  @keyframes logoDraw {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes logoFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .loader-logo circle {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: logoDraw 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: stroke-dashoffset;
+  }
+  .loader-logo-img {
+    opacity: 0;
+    transform: scale(0.85);
+    animation: logoPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes logoPop {
+    to { opacity: 1; transform: scale(1); }
+  }
+  .loader-wordmark {
+    opacity: 0;
+    animation: logoFade 0.4s ease-out 0.45s forwards;
+  }
+  .loader-veil {
+    transition: opacity 0.25s ease-out;
+  }
+  .loader-veil.is-leaving {
+    opacity: 0;
+  }
+
+  /* Custom pencil-tip cursor — trails the pointer with an 80ms lag. */
+  .cursor-tip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 9999px;
+    background: #3D2B22;
+    opacity: 0;
+    z-index: 9999;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    mix-blend-mode: multiply;
+    will-change: transform;
+  }
+  .cursor-tip.is-on {
+    opacity: 0.6;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    body:not(.page-contact) {
+      cursor: none;
+    }
+    body:not(.page-contact) a,
+    body:not(.page-contact) button {
+      cursor: none;
+    }
+    body:not(.page-contact) input,
+    body:not(.page-contact) textarea,
+    body:not(.page-contact) select {
+      cursor: text;
+    }
+  }
+  @media (hover: none) {
+    .cursor-tip {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.15s ease-out;
+      transition-delay: 0ms;
+    }
+    .project-card,
+    .project-card:hover {
+      transform: rotate(var(--card-rotate)) translateY(var(--card-offset)) scale(var(--card-scale));
+      transition: none;
+    }
+    .page-enter {
+      animation: pageFade 0.15s ease-out;
+    }
+    @keyframes pageFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .cursor-tip {
+      display: none;
+    }
+    .animate-float {
+      animation: none;
+      will-change: auto;
+    }
+    .loader-logo circle {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+    .loader-logo-img {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    body {
+      cursor: auto !important;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

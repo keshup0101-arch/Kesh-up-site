@@ -1,0 +1,25 @@
+{
+  "name": "portfolio-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "predev": "npm run build:casos",
+    "build:casos": "node scripts/build-casos.mjs",
+    "dev": "npm run dev --workspace=apps/home",
+    "dev:atelier-nomada": "npm run dev --workspace=apps/atelier-nomada",
+    "dev:pan-tinta": "npm run dev --workspace=apps/pan-tinta",
+    "dev:pixel-forge": "npm run dev --workspace=apps/pixel-forge",
+    "dev:all": "concurrently -n home,atelier,pan-tinta,pixel-forge -c blue,yellow,green,magenta \"npm run dev --workspace=apps/home\" \"npm run dev --workspace=apps/atelier-nomada -- --port 5174\" \"npm run dev --workspace=apps/pan-tinta -- --port 5175\" \"npm run dev --workspace=apps/pixel-forge -- --port 5176\"",
+    "build": "node scripts/build.mjs",
+    "build:home": "npm run build --workspace=apps/home",
+    "build:atelier-nomada": "npm run build --workspace=apps/atelier-nomada",
+    "build:pan-tinta": "npm run build --workspace=apps/pan-tinta",
+    "build:pixel-forge": "npm run build --workspace=apps/pixel-forge"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
